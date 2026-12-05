@@ -172,6 +172,15 @@ def build(args):
         ["Serving paradigm", "<b>Hybrid.</b> Primary: a <b>nightly batch</b> over the whole subscriber base feeds the retention campaign list. Secondary: an <b>online REST</b> endpoint scores a customer in real time when they contact the call centre or open the cancellation page."],
         ["Decision", f"Offer a retention incentive when P(churn) ≥ {thr:.2f}. The threshold minimises expected cost with a missed churner costing 5 units (lost margin) and a wasted offer costing 1 unit."],
     ], [3.6 * cm, 12.9 * cm]))
+    s.append(Spacer(1, 4))
+    s.append(P(
+        "<b>Formal statement.</b> Each customer snapshot is a vector <i>x</i> ∈ X (19 raw attributes) with label <i>y</i> ∈ {0, 1}. "
+        "Using only the training partition D<sub>train</sub>, learn a scoring function <i>f</i> : X → [0, 1]. Then choose the decision threshold on "
+        "D<sub>val</sub> by minimising empirical expected cost: "
+        "<i>t</i>* = argmin<sub><i>t</i></sub> (1/N) Σ<sub><i>i</i></sub> [ C<sub>FN</sub>·1{<i>y<sub>i</sub></i>=1, <i>f</i>(<i>x<sub>i</sub></i>)&lt;<i>t</i>} + "
+        "C<sub>FP</sub>·1{<i>y<sub>i</sub></i>=0, <i>f</i>(<i>x<sub>i</sub></i>)≥<i>t</i>} ], with C<sub>FN</sub> = 5 and C<sub>FP</sub> = 1. "
+        "Model selection maximises PR-AUC (average precision, AP = Σ<sub><i>n</i></sub> (R<sub><i>n</i></sub> − R<sub><i>n</i>−1</sub>) P<sub><i>n</i></sub>) on D<sub>val</sub>. "
+        "D<sub>test</sub> is used once for the final estimate."))
     s.append(P("1.2 Ingestion and cleaning", H2))
     s.append(P(
         f"<font name='DVM'>data_pipeline.py</font> downloads the CSV when it is absent, strips whitespace, and casts TotalCharges "
@@ -194,13 +203,20 @@ def build(args):
     s.append(P(
         "<i>Production note:</i> with monthly snapshots the same code would switch to a time-based split (train on months ≤ T, "
         "validate on T+1, test on T+2) so that look-ahead bias cannot occur. Labels would then be read one billing cycle after each snapshot."))
-    s.append(P("1.4 Leakage safeguards", H2))
-    s += bullets([
-        "<b>Stateless before split, stateful after.</b> Engineered features are row-wise only (a test confirms that scoring a row alone or in a batch gives the same result). Imputers, the quantile clipper, the one-hot encoder and the scaler are fitted on <i>train</i> only and are only <font name='DVM'>transform</font>-ed on validation, test and live data.",
-        "<b>Selection on validation only.</b> Hyperparameters, the decision threshold and the choice of model use validation labels. The test set is scored once by <font name='DVM'>evaluate.py</font>.",
-        "<b>Target leakage review.</b> No field is recorded after the churn event. The identifier is excluded from the features but carried through scoring as the record key.",
-        "<b>Enforced by tests.</b> <font name='DVM'>test_pipeline.py</font> checks that the shipped imputer medians and clip bounds equal statistics computed on train, that transform never refits, and that the splits are disjoint and stratified.",
-    ])
+    s.append(P("1.4 Leakage audit", H2))
+    s.append(table([
+        ["Leakage risk", "Control applied", "Verified by"],
+        ["Fitted statistics (medians, modes, clip bounds, one-hot vocabulary) learned from val/test/live data",
+         "every stateful transformer is fit on <i>train</i> only and only <font name='DVM'>transform</font>-ed elsewhere",
+         "test_preprocessor_statistics_come_from_train_only, test_transform_does_not_refit"],
+        ["Cross-row information in engineered features", "features are strictly row-wise (no group or global statistics)", "test_engineered_features_are_row_wise"],
+        ["Same customer in two partitions", "de-duplicated on customerID; split asserts ID-disjoint partitions", "test_splits_are_disjoint_and_cover_data"],
+        ["Model or threshold selected on test", "hyperparameters and threshold chosen on validation; test scored once in evaluate.py",
+         "threshold_policy in model_metadata.json; test_metadata_threshold_selected_on_validation"],
+        ["Target leakage (post-churn fields)", "all 19 fields describe the account at snapshot time; customerID kept only as the record key", "manual field review (§1.1)"],
+        ["Look-ahead bias", "not applicable: no timestamp. A time-based split is specified for production (§1.3)", "design note"],
+        ["Drift reference contaminated by evaluation data", "reference built from training features and validation scores only", "train.py → reference_profile.json"],
+    ], [4.3 * cm, 5.5 * cm, 6.7 * cm]))
 
     # ================================================================== 2. MODEL
     s.append(P("2. Preprocessing, Baselines &amp; Model Engineering", H1))
@@ -209,7 +225,8 @@ def build(args):
         ["Column group", "Fitted transformation (train only)", "Why"],
         ["Numeric (7)", "median impute → clip to train 0.1/99.9 percentiles (→ standardise for LogReg)", "robust to skew; clipping caps unit-error outliers at inference"],
         ["Categorical (15)", "most-frequent impute → one-hot, <font name='DVM'>handle_unknown='ignore'</font>", "an unseen category becomes an all-zero block instead of an error"],
-        ["Engineered (3)", "computed row-wise before the transformer", "no fitted state, so no leakage"],
+        ["Engineered (3)", "computed row-wise before the transformer: charge_gap, avg_charge_per_month, num_services",
+         "charge_gap captures a recent price rise (a known churn trigger); avg_charge normalises spend by tenure; num_services measures product stickiness. No fitted state, so no leakage"],
     ], [2.8 * cm, 7.4 * cm, 6.3 * cm]))
     s.append(P("2.2 Baselines and main model", H2))
     s += bullets([
@@ -394,16 +411,20 @@ def build(args):
     s.append(P("4.3 Operational monitoring blueprint", H2))
     s.append(table([
         ["Signal", "Metric &amp; method", "Cadence", "Warn", "Alert → action"],
-        ["Feature drift (numeric)", "PSI on 10 train-decile bins; two-sample KS vs a stored 2,000-value train sample", "daily batch", "PSI ≥ 0.10", "PSI ≥ 0.25, or KS p &lt; 0.01 with PSI ≥ 0.10"],
-        ["Feature drift (categorical)", "PSI on category frequencies; list of unseen categories", "daily", "PSI ≥ 0.10", "PSI ≥ 0.25 or any new category &gt; 1% of rows"],
+        ["Data drift (numeric)", "PSI on 10 train-decile bins; two-sample KS vs a stored 2,000-value train sample", "daily batch", "PSI ≥ 0.10", "PSI ≥ 0.25, or KS p &lt; 0.01 with PSI ≥ 0.10"],
+        ["Data drift (categorical)", "PSI on category frequencies; list of unseen categories", "daily", "PSI ≥ 0.10", "PSI ≥ 0.25 or any new category &gt; 1% of rows"],
         ["Prediction drift", "PSI + KS of score distribution vs validation scores; share above threshold", "daily", "PSI ≥ 0.10", "PSI ≥ 0.25 → retrain review"],
-        ["Model quality", "PR-AUC, Recall@P60, cost on the cohort whose labels have matured (one billing cycle later)", "weekly", "−0.03 PR-AUC", "−0.05 PR-AUC → retrain"],
+        ["Concept drift / model quality", "PR-AUC, Recall@P60, cost on the cohort whose labels have matured (one billing cycle later)", "weekly", "−0.03 PR-AUC", "−0.05 PR-AUC → retrain"],
         ["Data quality", "share of requests with missing / invalid / unseen / out-of-range warnings", "5 min", "&gt; 2× baseline", "&gt; 5% of rows → page data owner"],
         ["Latency", "p50/p95/p99 from /metrics histogram", "1 min", "p99 &gt; 25 ms", "p99 &gt; 50 ms for 5 min → page on-call / scale out"],
         ["Errors &amp; availability", "5xx rate, 422 rate, /ready status", "1 min", "422 &gt; 5%", "5xx &gt; 1% or not ready → page, roll back"],
         ["Degradation", "fallback scorer share (churn_predictions_total{scorer})", "1 min", "&gt; 0", "&gt; 0.5% for 5 min → page"],
     ], [2.9 * cm, 5.2 * cm, 1.9 * cm, 2.0 * cm, 4.9 * cm]))
     s.append(Spacer(1, 4))
+    s.append(P(
+        "The blueprint separates three kinds of drift: <b>data drift</b> (P(x)) through feature PSI/KS, <b>prediction drift</b> (P(ŷ)) "
+        "through score PSI/KS, and <b>concept drift</b> (P(y|x)). Concept drift is only observable with labels, hence the weekly "
+        "evaluation on the matured cohort."))
     s.append(P(
         "<b>Automated retraining trigger.</b> <font name='DVM'>drift.py</font> sets <font name='DVM'>retrain_recommended</font> when two or more "
         "features reach ALERT, when prediction drift reaches ALERT, or when matured-label PR-AUC drops by more than 0.05. It exits with code 2 so "
@@ -418,8 +439,7 @@ def build(args):
         "the new category is listed, and retraining is recommended."))
     s += fig("drift_psi.png", 11.0, "Figure 6 — PSI per feature and for the model score: no-shift test data vs simulated shift.")
 
-    s.append(P("4.4 Fallback and reliability", H2))
-    s += bullets([
+    fb_items = bullets([
         "<b>Scoring fallback chain:</b> LightGBM → heuristic rules (no artifacts, rule threshold 4/6 points) → training prior (never flags churn). "
         "Every response carries <font name='DVM'>scorer</font>, <font name='DVM'>degraded</font> and a suffixed <font name='DVM'>model_version</font>, so "
         "consumers and dashboards can tell degraded scores apart. The fallback path measured p99 "
@@ -432,6 +452,8 @@ def build(args):
         "<b>Recommended in deployment:</b> at least 2 replicas behind the /ready probe; client timeout of 100 ms with one retry; versioned "
         "artifacts in object storage for instant rollback; canary or shadow release for new models.",
     ])
+    s.append(KeepTogether([P("4.4 Fallback and reliability", H2), fb_items[0]]))
+    s += fb_items[1:]
 
     # ================================================================== 5/6
     s.append(P("5. Limitations and Next Steps", H1))
