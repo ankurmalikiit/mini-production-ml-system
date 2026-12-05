@@ -1,0 +1,207 @@
+{
+  "api": [
+    {
+      "case": "Valid complete record",
+      "category": "baseline",
+      "http_status": 200,
+      "probability": 0.857009,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": []
+    },
+    {
+      "case": "Only the 3 required fields",
+      "category": "missing values",
+      "http_status": 200,
+      "probability": 0.870371,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": [
+        "missing"
+      ]
+    },
+    {
+      "case": "TotalCharges null (new customer)",
+      "category": "missing values",
+      "http_status": 200,
+      "probability": 0.810405,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": [
+        "missing"
+      ]
+    },
+    {
+      "case": "Blank-string categorical",
+      "category": "missing values",
+      "http_status": 200,
+      "probability": 0.857009,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": [
+        "missing"
+      ]
+    },
+    {
+      "case": "Unseen Contract 'Three year'",
+      "category": "unseen category",
+      "http_status": 200,
+      "probability": 0.432447,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": [
+        "unseen_category"
+      ]
+    },
+    {
+      "case": "Unseen PaymentMethod 'UPI autopay'",
+      "category": "unseen category",
+      "http_status": 200,
+      "probability": 0.839606,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": [
+        "unseen_category"
+      ]
+    },
+    {
+      "case": "MonthlyCharges=99,999 (unit bug)",
+      "category": "extreme outlier",
+      "http_status": 200,
+      "probability": 0.825458,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": [
+        "out_of_range"
+      ]
+    },
+    {
+      "case": "MonthlyCharges at training max (118.75)",
+      "category": "extreme outlier",
+      "http_status": 200,
+      "probability": 0.825458,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": []
+    },
+    {
+      "case": "tenure=1200 months",
+      "category": "extreme outlier",
+      "http_status": 200,
+      "probability": 0.421201,
+      "scorer": "model",
+      "degraded": false,
+      "warnings": [
+        "out_of_range"
+      ]
+    },
+    {
+      "case": "Negative tenure",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "tenure: greater_than_equal"
+    },
+    {
+      "case": "String in numeric field",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "MonthlyCharges: float_parsing"
+    },
+    {
+      "case": "Missing required field (Contract)",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "Contract: missing"
+    },
+    {
+      "case": "Unknown field (typo 'tenur')",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "tenur: extra_forbidden"
+    },
+    {
+      "case": "SeniorCitizen=2",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "SeniorCitizen: literal_error"
+    },
+    {
+      "case": "Truncated JSON",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "14: json_invalid"
+    },
+    {
+      "case": "Empty body",
+      "category": "malformed",
+      "http_status": 422,
+      "error": ": missing"
+    },
+    {
+      "case": "JSON array instead of object",
+      "category": "malformed",
+      "http_status": 422,
+      "error": ": model_attributes_type"
+    },
+    {
+      "case": "Batch of 1,001 records",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "instances: too_long"
+    },
+    {
+      "case": "Empty batch",
+      "category": "malformed",
+      "http_status": 422,
+      "error": "instances: too_short"
+    },
+    {
+      "case": "Model scoring raises (FORCE_FALLBACK)",
+      "category": "model failure",
+      "http_status": 200,
+      "probability": 0.833333,
+      "scorer": "fallback_heuristic",
+      "degraded": true,
+      "warnings": []
+    },
+    {
+      "case": "Corrupted model.joblib at startup",
+      "category": "model failure",
+      "http_status": 200,
+      "probability": 0.833333,
+      "scorer": "fallback_heuristic",
+      "degraded": true,
+      "warnings": [],
+      "health_status": "degraded",
+      "ready_http": 503
+    }
+  ],
+  "batch": [
+    {
+      "case": "Batch file with 5 corrupted rows / 200",
+      "category": "batch",
+      "rows_in": 200,
+      "rows_out": 200,
+      "rows_with_warnings": 5,
+      "ids_preserved": true,
+      "first_5_warnings": [
+        "invalid_value:tenure",
+        "invalid_value:MonthlyCharges",
+        "unseen_category:Contract",
+        "missing:TotalCharges;missing:gender;missing:Partner",
+        "out_of_range:MonthlyCharges"
+      ]
+    },
+    {
+      "case": "Batch file missing required column",
+      "category": "batch",
+      "exit_code": 1,
+      "output_written": false
+    },
+    {
+      "case": "Batch input file not found",
+      "category": "batch",
+      "exit_code": 1
+    }
+  ]
+}

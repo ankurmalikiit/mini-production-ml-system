@@ -1,0 +1,187 @@
+{
+  "test_rows": 1057,
+  "cost_diff_lgbm_minus_logreg": {
+    "mean": 0.03457426679280984,
+    "ci95": [
+      -0.009460737937559138,
+      0.08233207190160824
+    ]
+  },
+  "test_churn_rate": 0.26490066225165565,
+  "models": {
+    "dummy_prior": {
+      "pr_auc": 0.26490066225165565,
+      "roc_auc": 0.5,
+      "recall_at_p60": 0.0,
+      "threshold": 0.265368,
+      "precision": 0.26490066225165565,
+      "recall": 1.0,
+      "f1_churn": 0.418848167539267,
+      "f1_macro": 0.2094240837696335,
+      "expected_cost_per_customer": 0.7350993377483444,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 777,
+        "fn": 0,
+        "tp": 280
+      },
+      "brier": 0.19472852000881344,
+      "pr_auc_95ci": [
+        0.23935666982024598,
+        0.29141438032166506
+      ],
+      "roc_auc_95ci": [
+        0.5,
+        0.5
+      ],
+      "at_threshold_0.5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_macro": 0.42366412213740456,
+        "expected_cost_per_customer": 1.3245033112582782
+      }
+    },
+    "heuristic_rules": {
+      "pr_auc": 0.5615955651121446,
+      "roc_auc": 0.8198910645339217,
+      "recall_at_p60": 0.3821428571428571,
+      "threshold": 0.416667,
+      "precision": 0.46601941747572817,
+      "recall": 0.8571428571428571,
+      "f1_churn": 0.6037735849056604,
+      "f1_macro": 0.6824781495415337,
+      "expected_cost_per_customer": 0.44938505203405865,
+      "confusion_matrix": {
+        "tn": 502,
+        "fp": 275,
+        "fn": 40,
+        "tp": 240
+      },
+      "brier": 0.18845921370755808,
+      "pr_auc_95ci": [
+        0.507393904468785,
+        0.6210836877320297
+      ],
+      "roc_auc_95ci": [
+        0.7942077300865784,
+        0.8475963070580499
+      ],
+      "at_threshold_0.5": {
+        "precision": 0.46601941747572817,
+        "recall": 0.8571428571428571,
+        "f1_macro": 0.6824781495415337,
+        "expected_cost_per_customer": 0.44938505203405865
+      }
+    },
+    "logreg_balanced": {
+      "pr_auc": 0.63939295935788,
+      "roc_auc": 0.8490600294171722,
+      "recall_at_p60": 0.6357142857142857,
+      "threshold": 0.332364,
+      "precision": 0.4425385934819897,
+      "recall": 0.9214285714285714,
+      "f1_churn": 0.5979142526071842,
+      "f1_macro": 0.6602680775426009,
+      "expected_cost_per_customer": 0.41154210028382215,
+      "confusion_matrix": {
+        "tn": 452,
+        "fp": 325,
+        "fn": 22,
+        "tp": 258
+      },
+      "brier": 0.1669905451168523,
+      "pr_auc_95ci": [
+        0.5809169477820773,
+        0.7005877530745173
+      ],
+      "roc_auc_95ci": [
+        0.8252668479046625,
+        0.871639428344183
+      ],
+      "at_threshold_0.5": {
+        "precision": 0.5078299776286354,
+        "recall": 0.8107142857142857,
+        "f1_macro": 0.7138282479578003,
+        "expected_cost_per_customer": 0.4588457899716178
+      }
+    },
+    "lgbm_unweighted": {
+      "pr_auc": 0.6648562588583206,
+      "roc_auc": 0.8540287736716309,
+      "recall_at_p60": 0.6857142857142857,
+      "threshold": 0.167363,
+      "precision": 0.4692737430167598,
+      "recall": 0.9,
+      "f1_churn": 0.616891064871481,
+      "f1_macro": 0.6877824638158485,
+      "expected_cost_per_customer": 0.402081362346263,
+      "confusion_matrix": {
+        "tn": 492,
+        "fp": 285,
+        "fn": 28,
+        "tp": 252
+      },
+      "brier": 0.13268008547228807,
+      "pr_auc_95ci": [
+        0.6077844098462827,
+        0.7229898564216123
+      ],
+      "roc_auc_95ci": [
+        0.8304485849197712,
+        0.8771265920138672
+      ],
+      "at_threshold_0.5": {
+        "precision": 0.6792452830188679,
+        "recall": 0.5142857142857142,
+        "f1_macro": 0.7297976000721782,
+        "expected_cost_per_customer": 0.7076631977294229
+      }
+    },
+    "lgbm_weighted": {
+      "pr_auc": 0.6642380751844245,
+      "roc_auc": 0.8515168229453942,
+      "recall_at_p60": 0.6857142857142857,
+      "threshold": 0.419656,
+      "precision": 0.476,
+      "recall": 0.85,
+      "f1_churn": 0.6102564102564103,
+      "f1_macro": 0.691185176642448,
+      "expected_cost_per_customer": 0.44654683065279094,
+      "confusion_matrix": {
+        "tn": 515,
+        "fp": 262,
+        "fn": 42,
+        "tp": 238
+      },
+      "brier": 0.1599926586655522,
+      "pr_auc_95ci": [
+        0.6076795533733622,
+        0.7233335753856474
+      ],
+      "roc_auc_95ci": [
+        0.8282278132245391,
+        0.8750245081781174
+      ],
+      "at_threshold_0.5": {
+        "precision": 0.5181818181818182,
+        "recall": 0.8142857142857143,
+        "f1_macro": 0.721975131516021,
+        "expected_cost_per_customer": 0.44654683065279094
+      }
+    }
+  },
+  "feature_importance_top12": {
+    "Contract": 0.4809,
+    "tenure": 0.1127,
+    "InternetService": 0.0663,
+    "OnlineSecurity": 0.0529,
+    "TechSupport": 0.0448,
+    "MonthlyCharges": 0.0378,
+    "avg_charge_per_month": 0.0377,
+    "charge_gap": 0.0375,
+    "TotalCharges": 0.0326,
+    "PaymentMethod": 0.0326,
+    "StreamingMovies": 0.0199,
+    "PaperlessBilling": 0.0142
+  }
+}

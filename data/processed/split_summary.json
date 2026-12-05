@@ -1,0 +1,16 @@
+{
+  "n_total": 7043,
+  "n_missing_total_charges": 11,
+  "train": {
+    "rows": 4929,
+    "churn_rate": 0.2654
+  },
+  "val": {
+    "rows": 1057,
+    "churn_rate": 0.2658
+  },
+  "test": {
+    "rows": 1057,
+    "churn_rate": 0.2649
+  }
+}

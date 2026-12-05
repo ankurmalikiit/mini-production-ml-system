@@ -1,0 +1,206 @@
+{
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 2,
+    "python": "3.13.18",
+    "os": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "server": "uvicorn, 1 worker, access log off",
+    "date": "2026-12-05 13:25:47 IST"
+  },
+  "api": {
+    "optimized_fast_path": {
+      "sequential_client": {
+        "n": 2000,
+        "mean_ms": 2.176,
+        "p50_ms": 2.103,
+        "p95_ms": 2.931,
+        "p99_ms": 3.289,
+        "max_ms": 66.352,
+        "rps": 459.5
+      },
+      "sequential_server": {
+        "n": 2000,
+        "mean_ms": 1.138,
+        "p50_ms": 1.111,
+        "p95_ms": 1.695,
+        "p99_ms": 2.067,
+        "max_ms": 2.945
+      },
+      "concurrent8_client": {
+        "n": 2000,
+        "mean_ms": 11.733,
+        "p50_ms": 11.611,
+        "p95_ms": 16.518,
+        "p99_ms": 18.583,
+        "max_ms": 32.097,
+        "rps": 666.2
+      },
+      "batch100_client": {
+        "n": 100,
+        "mean_ms": 15.102,
+        "p50_ms": 13.866,
+        "p95_ms": 18.027,
+        "p99_ms": 22.718,
+        "max_ms": 118.638,
+        "records_per_second": 6621.8
+      }
+    },
+    "dataframe_path_before_optimization": {
+      "sequential_client": {
+        "n": 2000,
+        "mean_ms": 29.176,
+        "p50_ms": 26.539,
+        "p95_ms": 40.305,
+        "p99_ms": 43.285,
+        "max_ms": 101.906,
+        "rps": 34.3
+      },
+      "sequential_server": {
+        "n": 2000,
+        "mean_ms": 27.601,
+        "p50_ms": 24.968,
+        "p95_ms": 38.478,
+        "p99_ms": 41.156,
+        "max_ms": 100.384
+      },
+      "concurrent8_client": {
+        "n": 2000,
+        "mean_ms": 244.998,
+        "p50_ms": 240.611,
+        "p95_ms": 354.938,
+        "p99_ms": 418.882,
+        "max_ms": 583.392,
+        "rps": 32.4
+      },
+      "batch100_client": {
+        "n": 100,
+        "mean_ms": 31.843,
+        "p50_ms": 29.621,
+        "p95_ms": 42.684,
+        "p99_ms": 67.386,
+        "max_ms": 97.026,
+        "records_per_second": 3140.4
+      }
+    },
+    "degraded_fallback_heuristic": {
+      "sequential_client": {
+        "n": 2000,
+        "mean_ms": 2.022,
+        "p50_ms": 1.91,
+        "p95_ms": 2.746,
+        "p99_ms": 3.658,
+        "max_ms": 9.574,
+        "rps": 494.5
+      },
+      "sequential_server": {
+        "n": 2000,
+        "mean_ms": 1.021,
+        "p50_ms": 0.957,
+        "p95_ms": 1.453,
+        "p99_ms": 1.979,
+        "max_ms": 7.832
+      },
+      "concurrent8_client": {
+        "n": 2000,
+        "mean_ms": 9.947,
+        "p50_ms": 9.689,
+        "p95_ms": 14.517,
+        "p99_ms": 17.783,
+        "max_ms": 22.391,
+        "rps": 782.3
+      }
+    }
+  },
+  "inprocess_single_row": {
+    "prepare_features": {
+      "n": 1000,
+      "mean_ms": 9.801,
+      "p50_ms": 8.435,
+      "p95_ms": 14.165,
+      "p99_ms": 16.531,
+      "max_ms": 230.52
+    },
+    "preprocessor_transform": {
+      "n": 1000,
+      "mean_ms": 4.421,
+      "p50_ms": 4.028,
+      "p95_ms": 6.343,
+      "p99_ms": 7.544,
+      "max_ms": 13.649
+    },
+    "model_predict_proba": {
+      "n": 1000,
+      "mean_ms": 0.707,
+      "p50_ms": 0.661,
+      "p95_ms": 0.971,
+      "p99_ms": 1.095,
+      "max_ms": 1.769
+    },
+    "predict_frame_total_incl_warnings": {
+      "n": 1000,
+      "mean_ms": 23.691,
+      "p50_ms": 21.256,
+      "p95_ms": 34.887,
+      "p99_ms": 39.439,
+      "max_ms": 153.29
+    },
+    "fast_path_predict_records_total": {
+      "n": 1000,
+      "mean_ms": 0.07,
+      "p50_ms": 0.059,
+      "p95_ms": 0.124,
+      "p99_ms": 0.208,
+      "max_ms": 0.576
+    }
+  },
+  "batch": [
+    {
+      "rows": 10000,
+      "threads": 1,
+      "wall_seconds": 0.184,
+      "scoring_seconds": 0.147,
+      "records_per_second_end_to_end": 54454.0,
+      "records_per_second_scoring_only": 67912.5
+    },
+    {
+      "rows": 10000,
+      "threads": 2,
+      "wall_seconds": 0.209,
+      "scoring_seconds": 0.162,
+      "records_per_second_end_to_end": 47875.3,
+      "records_per_second_scoring_only": 61581.9
+    },
+    {
+      "rows": 100000,
+      "threads": 1,
+      "wall_seconds": 1.562,
+      "scoring_seconds": 1.255,
+      "records_per_second_end_to_end": 64039.8,
+      "records_per_second_scoring_only": 79658.5
+    },
+    {
+      "rows": 100000,
+      "threads": 2,
+      "wall_seconds": 1.549,
+      "scoring_seconds": 1.23,
+      "records_per_second_end_to_end": 64574.5,
+      "records_per_second_scoring_only": 81297.2
+    },
+    {
+      "rows": 500000,
+      "threads": 1,
+      "wall_seconds": 8.076,
+      "scoring_seconds": 6.5,
+      "records_per_second_end_to_end": 61909.6,
+      "records_per_second_scoring_only": 76917.5
+    },
+    {
+      "rows": 500000,
+      "threads": 2,
+      "wall_seconds": 8.461,
+      "scoring_seconds": 6.689,
+      "records_per_second_end_to_end": 59091.9,
+      "records_per_second_scoring_only": 74748.6
+    }
+  ]
+}

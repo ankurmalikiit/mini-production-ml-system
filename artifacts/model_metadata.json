@@ -1,0 +1,320 @@
+{
+  "model_name": "churn-lgbm",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-05T08:00:37+00:00",
+  "algorithm": "LightGBM (class-weighted binary log-loss)",
+  "best_params": {
+    "subsample": 1.0,
+    "reg_lambda": 0.0,
+    "num_leaves": 7,
+    "n_estimators": 100,
+    "min_child_samples": 100,
+    "learning_rate": 0.1,
+    "colsample_bytree": 1.0
+  },
+  "scale_pos_weight": 2.768348623853211,
+  "threshold": 0.419656,
+  "threshold_policy": "minimise expected cost on validation; C_FN=5.0, C_FP=1.0",
+  "thresholds_all_models": {
+    "dummy_prior": {
+      "cost_optimal": 0.265368,
+      "f1_optimal": 0.265368
+    },
+    "heuristic_rules": {
+      "cost_optimal": 0.416667,
+      "f1_optimal": 0.653333
+    },
+    "logreg_balanced": {
+      "cost_optimal": 0.332364,
+      "f1_optimal": 0.578128
+    },
+    "lgbm_unweighted": {
+      "cost_optimal": 0.167363,
+      "f1_optimal": 0.450896
+    },
+    "lgbm_weighted": {
+      "cost_optimal": 0.419656,
+      "f1_optimal": 0.688605
+    }
+  },
+  "input_columns": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "SeniorCitizen",
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "feature_names_out": [
+    "num__tenure",
+    "num__MonthlyCharges",
+    "num__TotalCharges",
+    "num__SeniorCitizen",
+    "num__avg_charge_per_month",
+    "num__num_services",
+    "num__charge_gap",
+    "cat__gender_Female",
+    "cat__gender_Male",
+    "cat__Partner_No",
+    "cat__Partner_Yes",
+    "cat__Dependents_No",
+    "cat__Dependents_Yes",
+    "cat__PhoneService_No",
+    "cat__PhoneService_Yes",
+    "cat__MultipleLines_No",
+    "cat__MultipleLines_No phone service",
+    "cat__MultipleLines_Yes",
+    "cat__InternetService_DSL",
+    "cat__InternetService_Fiber optic",
+    "cat__InternetService_No",
+    "cat__OnlineSecurity_No",
+    "cat__OnlineSecurity_No internet service",
+    "cat__OnlineSecurity_Yes",
+    "cat__OnlineBackup_No",
+    "cat__OnlineBackup_No internet service",
+    "cat__OnlineBackup_Yes",
+    "cat__DeviceProtection_No",
+    "cat__DeviceProtection_No internet service",
+    "cat__DeviceProtection_Yes",
+    "cat__TechSupport_No",
+    "cat__TechSupport_No internet service",
+    "cat__TechSupport_Yes",
+    "cat__StreamingTV_No",
+    "cat__StreamingTV_No internet service",
+    "cat__StreamingTV_Yes",
+    "cat__StreamingMovies_No",
+    "cat__StreamingMovies_No internet service",
+    "cat__StreamingMovies_Yes",
+    "cat__Contract_Month-to-month",
+    "cat__Contract_One year",
+    "cat__Contract_Two year",
+    "cat__PaperlessBilling_No",
+    "cat__PaperlessBilling_Yes",
+    "cat__PaymentMethod_Bank transfer (automatic)",
+    "cat__PaymentMethod_Credit card (automatic)",
+    "cat__PaymentMethod_Electronic check",
+    "cat__PaymentMethod_Mailed check"
+  ],
+  "category_vocab": {
+    "gender": [
+      "Female",
+      "Male"
+    ],
+    "Partner": [
+      "No",
+      "Yes"
+    ],
+    "Dependents": [
+      "No",
+      "Yes"
+    ],
+    "PhoneService": [
+      "No",
+      "Yes"
+    ],
+    "MultipleLines": [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    "InternetService": [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    "OnlineSecurity": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "OnlineBackup": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "DeviceProtection": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "TechSupport": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingTV": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingMovies": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Contract": [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    "PaperlessBilling": [
+      "No",
+      "Yes"
+    ],
+    "PaymentMethod": [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ]
+  },
+  "numeric_ranges": {
+    "tenure": {
+      "min": 0.0,
+      "max": 72.0,
+      "p001": 0.0,
+      "p999": 72.0,
+      "median": 29.0
+    },
+    "MonthlyCharges": {
+      "min": 18.4,
+      "max": 118.75,
+      "p001": 18.8,
+      "p999": 117.82880000000004,
+      "median": 70.4
+    },
+    "TotalCharges": {
+      "min": 18.85,
+      "max": 8684.8,
+      "p001": 19.1,
+      "p999": 8548.575600000002,
+      "median": 1402.675
+    },
+    "SeniorCitizen": {
+      "min": 0.0,
+      "max": 1.0,
+      "p001": 0.0,
+      "p999": 1.0,
+      "median": 0.0
+    }
+  },
+  "train_prior_churn_rate": 0.26536822884966527,
+  "validation_metrics": {
+    "dummy_prior": {
+      "pr_auc": 0.26584673604541154,
+      "roc_auc": 0.5,
+      "recall_at_p60": 0.0,
+      "threshold": 0.265368,
+      "precision": 0.26584673604541154,
+      "recall": 1.0,
+      "f1_churn": 0.4200298953662182,
+      "f1_macro": 0.2100149476831091,
+      "expected_cost_per_customer": 0.7341532639545885,
+      "confusion_matrix": {
+        "tn": 0,
+        "fp": 776,
+        "fn": 0,
+        "tp": 281
+      },
+      "brier": 0.19517247794854917
+    },
+    "heuristic_rules": {
+      "pr_auc": 0.5852329770811062,
+      "roc_auc": 0.8181590967457901,
+      "recall_at_p60": 0.5658362989323843,
+      "threshold": 0.416667,
+      "precision": 0.4708249496981891,
+      "recall": 0.8327402135231317,
+      "f1_churn": 0.6015424164524421,
+      "f1_macro": 0.6847532441543648,
+      "expected_cost_per_customer": 0.47114474929044464,
+      "confusion_matrix": {
+        "tn": 513,
+        "fp": 263,
+        "fn": 47,
+        "tp": 234
+      },
+      "brier": 0.18387995374750343
+    },
+    "logreg_balanced": {
+      "pr_auc": 0.6239328662585568,
+      "roc_auc": 0.8293099020435117,
+      "recall_at_p60": 0.608540925266904,
+      "threshold": 0.332364,
+      "precision": 0.44190140845070425,
+      "recall": 0.8932384341637011,
+      "f1_churn": 0.591283863368669,
+      "f1_macro": 0.6584877814867061,
+      "expected_cost_per_customer": 0.44181646168401134,
+      "confusion_matrix": {
+        "tn": 459,
+        "fp": 317,
+        "fn": 30,
+        "tp": 251
+      },
+      "brier": 0.16975185248535696
+    },
+    "lgbm_unweighted": {
+      "pr_auc": 0.6334230852407896,
+      "roc_auc": 0.8320569028139561,
+      "recall_at_p60": 0.6014234875444839,
+      "threshold": 0.167363,
+      "precision": 0.46525096525096526,
+      "recall": 0.8576512455516014,
+      "f1_churn": 0.6032540675844806,
+      "f1_macro": 0.6810947144006053,
+      "expected_cost_per_customer": 0.4512771996215705,
+      "confusion_matrix": {
+        "tn": 499,
+        "fp": 277,
+        "fn": 40,
+        "tp": 241
+      },
+      "brier": 0.14000310354482182
+    },
+    "lgbm_weighted": {
+      "pr_auc": 0.6333567528866864,
+      "roc_auc": 0.8309998349047951,
+      "recall_at_p60": 0.6014234875444839,
+      "threshold": 0.419656,
+      "precision": 0.4957446808510638,
+      "recall": 0.8291814946619217,
+      "f1_churn": 0.6205059920106525,
+      "f1_macro": 0.7057042065702566,
+      "expected_cost_per_customer": 0.4512771996215705,
+      "confusion_matrix": {
+        "tn": 539,
+        "fp": 237,
+        "fn": 48,
+        "tp": 233
+      },
+      "brier": 0.16325951747489892
+    }
+  },
+  "lineage": {
+    "data_source": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "train_csv_sha256_16": "100329c3ca9d2b8c",
+    "n_train": 4929,
+    "n_val": 1057,
+    "n_test": 1057,
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "training_seconds": 8.71
+}

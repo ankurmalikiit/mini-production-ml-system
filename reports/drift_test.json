@@ -1,0 +1,201 @@
+{
+  "n_current_rows": 1057,
+  "features": [
+    {
+      "feature": "tenure",
+      "type": "numeric",
+      "psi": 0.0124,
+      "ks_stat": 0.0216,
+      "ks_pvalue": 0.8952323263014389,
+      "missing_rate": 0.0,
+      "ref_mean": 32.454,
+      "cur_mean": 32.237,
+      "status": "OK"
+    },
+    {
+      "feature": "MonthlyCharges",
+      "type": "numeric",
+      "psi": 0.0166,
+      "ks_stat": 0.0447,
+      "ks_pvalue": 0.12071227736244677,
+      "missing_rate": 0.0,
+      "ref_mean": 64.727,
+      "cur_mean": 65.223,
+      "status": "OK"
+    },
+    {
+      "feature": "TotalCharges",
+      "type": "numeric",
+      "psi": 0.008,
+      "ks_stat": 0.0228,
+      "ks_pvalue": 0.8536421797982209,
+      "missing_rate": 0.0019,
+      "ref_mean": 2292.937,
+      "cur_mean": 2260.939,
+      "status": "OK"
+    },
+    {
+      "feature": "SeniorCitizen",
+      "type": "numeric",
+      "psi": 0.0,
+      "ks_stat": 0.0139,
+      "ks_pvalue": 0.9990509445038869,
+      "missing_rate": 0.0,
+      "ref_mean": 0.159,
+      "cur_mean": 0.16,
+      "status": "OK"
+    },
+    {
+      "feature": "avg_charge_per_month",
+      "type": "numeric",
+      "psi": 0.0164,
+      "ks_stat": 0.0311,
+      "ks_pvalue": 0.5017755076916817,
+      "missing_rate": 0.0,
+      "ref_mean": 64.743,
+      "cur_mean": 65.2,
+      "status": "OK"
+    },
+    {
+      "feature": "num_services",
+      "type": "numeric",
+      "psi": 0.0149,
+      "ks_stat": 0.0334,
+      "ks_pvalue": 0.4116035294021284,
+      "missing_rate": 0.0,
+      "ref_mean": 4.159,
+      "cur_mean": 4.117,
+      "status": "OK"
+    },
+    {
+      "feature": "charge_gap",
+      "type": "numeric",
+      "psi": 0.005,
+      "ks_stat": 0.0243,
+      "ks_pvalue": 0.7977919028274987,
+      "missing_rate": 0.0,
+      "ref_mean": -0.016,
+      "cur_mean": 0.022,
+      "status": "OK"
+    },
+    {
+      "feature": "gender",
+      "type": "categorical",
+      "psi": 0.0001,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "Partner",
+      "type": "categorical",
+      "psi": 0.0002,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "Dependents",
+      "type": "categorical",
+      "psi": 0.0013,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "PhoneService",
+      "type": "categorical",
+      "psi": 0.0028,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "MultipleLines",
+      "type": "categorical",
+      "psi": 0.0055,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "InternetService",
+      "type": "categorical",
+      "psi": 0.0013,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "OnlineSecurity",
+      "type": "categorical",
+      "psi": 0.0008,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "OnlineBackup",
+      "type": "categorical",
+      "psi": 0.0022,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "DeviceProtection",
+      "type": "categorical",
+      "psi": 0.0014,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "TechSupport",
+      "type": "categorical",
+      "psi": 0.0022,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "StreamingTV",
+      "type": "categorical",
+      "psi": 0.0028,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "StreamingMovies",
+      "type": "categorical",
+      "psi": 0.0018,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "Contract",
+      "type": "categorical",
+      "psi": 0.0003,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "PaperlessBilling",
+      "type": "categorical",
+      "psi": 0.0001,
+      "unseen_categories": [],
+      "status": "OK"
+    },
+    {
+      "feature": "PaymentMethod",
+      "type": "categorical",
+      "psi": 0.0007,
+      "unseen_categories": [],
+      "status": "OK"
+    }
+  ],
+  "prediction_drift": {
+    "psi": 0.0251,
+    "ks_stat": 0.035,
+    "ks_pvalue": 0.5366795763196137,
+    "ref_mean_score": 0.392,
+    "cur_mean_score": 0.404,
+    "status": "OK"
+  },
+  "summary": {
+    "n_alert": 0,
+    "n_warn": 0,
+    "overall": "OK",
+    "retrain_recommended": false
+  }
+}

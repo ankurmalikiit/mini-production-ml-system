@@ -1,0 +1,19 @@
+# Pinned, tested with Python 3.13 (see reports/benchmark.json -> environment)
+# --- core / training
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+# --- serving
+fastapi==0.165.1
+starlette==1.7.0
+pydantic==2.13.5
+uvicorn==0.54.0
+# --- evaluation, benchmarking, tests
+httpx==0.29.0
+matplotlib==3.11.2
+pytest==9.1.1
+# --- report generation only (docs/build_report.py)
+reportlab==5.0.1
